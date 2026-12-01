@@ -18,10 +18,10 @@
       --ui-border-strong: #cbd5e1;
       --ui-text: #0f172a;
       --ui-muted: #475569;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-soft: #ecfdf5;
-      --accent-border: #a7f3d0;
+      --blue-active: #2563eb;
+      --blue-active-dark: #1d4ed8;
+      --blue-active-bg: #eff6ff;
+      --blue-active-border: #93c5fd;
     }
 
     *, *::before, *::after {
@@ -47,10 +47,20 @@
     /* ==========================================================================
        2. HEADER & SUSUN ATUR RESPONSIF (MESRA TABLET & KOMPUTER)
        ========================================================================== */
+    button, [role="button"], select, input[type="color"] {
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    /* Pastikan sentuhan pada elemen anak di dalam butang templat kena tepat pada <button> */
+    .tpl-btn * {
+      pointer-events: none;
+    }
+
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
       background-color: #ffffff;
       border-bottom: 1px solid var(--ui-border);
     }
@@ -76,7 +86,7 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background-color: var(--accent);
+      background-color: var(--blue-active);
       color: #ffffff;
       display: flex;
       align-items: center;
@@ -130,6 +140,12 @@
       }
     }
 
+    /* Pastikan lajur kawalan sentiasa berada di lapisan atas berbanding helaian A4 */
+    #editorColumn {
+      position: relative;
+      z-index: 20;
+    }
+
     /* Kad Panel Kawalan */
     .control-card {
       background-color: #ffffff;
@@ -137,6 +153,8 @@
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 16px;
+      position: relative;
+      z-index: 20;
     }
 
     .card-header-row {
@@ -162,9 +180,9 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background-color: var(--accent-soft);
-      color: var(--accent-hover);
-      border: 1px solid var(--accent-border);
+      background-color: var(--blue-active-bg);
+      color: var(--blue-active-dark);
+      border: 1px solid var(--blue-active-border);
     }
 
     /* Butang Standard & Mesra Sentuhan */
@@ -192,15 +210,15 @@
     }
 
     .btn-primary {
-      background-color: var(--accent);
-      border-color: var(--accent);
+      background-color: var(--blue-active);
+      border-color: var(--blue-active);
       color: #ffffff;
       font-weight: 700;
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
+      background-color: var(--blue-active-dark);
+      border-color: var(--blue-active-dark);
     }
 
     .btn-danger-soft {
@@ -232,11 +250,11 @@
 
     .btn-white-reset:hover {
       background-color: #f8fafc;
-      border-color: var(--accent);
-      color: var(--accent-hover);
+      border-color: var(--blue-active);
+      color: var(--blue-active-dark);
     }
 
-    /* Kad Pilihan 4 Templat (Grid 2x2) */
+    /* Kad Pilihan 4 Templat (.tpl-btn) */
     .template-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -249,7 +267,7 @@
       }
     }
 
-    .tpl-card-btn {
+    .tpl-btn {
       text-align: left;
       padding: 13px;
       border-radius: 13px;
@@ -260,9 +278,13 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .tpl-card-btn.active {
-      border-color: var(--accent);
-      background-color: #f8fffc;
+    .tpl-btn:hover {
+      border-color: #93c5fd;
+    }
+
+    .tpl-btn.active {
+      border-color: var(--blue-active);
+      background-color: var(--blue-active-bg);
     }
 
     .tpl-card-top {
@@ -273,6 +295,12 @@
       margin-bottom: 6px;
     }
 
+    .tpl-tag-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .tpl-tag {
       font-size: 0.7rem;
       font-weight: 800;
@@ -280,8 +308,23 @@
       color: #475569;
     }
 
-    .tpl-card-btn.active .tpl-tag {
-      color: var(--accent-hover);
+    .tpl-btn.active .tpl-tag {
+      color: var(--blue-active-dark);
+    }
+
+    .tpl-active-badge {
+      display: none;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: var(--blue-active);
+      color: #ffffff;
+      letter-spacing: 0.03em;
+    }
+
+    .tpl-btn.active .tpl-active-badge {
+      display: inline-block;
     }
 
     .tpl-size-badge {
@@ -293,8 +336,8 @@
       color: #ffffff;
     }
 
-    .tpl-card-btn.active .tpl-size-badge {
-      background-color: var(--accent);
+    .tpl-btn.active .tpl-size-badge {
+      background-color: var(--blue-active);
     }
 
     .tpl-name {
@@ -348,8 +391,8 @@
     }
 
     .text-input:focus, .select-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+      border-color: var(--blue-active);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
     }
 
     .info-note {
@@ -376,7 +419,7 @@
     .sub-header-title {
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--accent-hover);
+      color: var(--blue-active-dark);
     }
 
     /* Pemilih Mod Templat 2 & 4 */
@@ -414,8 +457,8 @@
     }
 
     .mode-btn.active {
-      background-color: var(--accent);
-      border-color: var(--accent);
+      background-color: var(--blue-active);
+      border-color: var(--blue-active);
       color: #ffffff;
     }
 
@@ -456,7 +499,7 @@
       margin-bottom: 8px;
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--accent-hover);
+      color: var(--blue-active-dark);
     }
 
     .slot-fields-grid {
@@ -479,8 +522,8 @@
 
     /* Rujukan Rajah 4 Zon SPBT di Panel Kawalan Templat 3 */
     .spbt-diagram-card {
-      border: 1px solid var(--accent-border);
-      background-color: #f8fffc;
+      border: 1px solid var(--blue-active-border);
+      background-color: var(--blue-active-bg);
       border-radius: 12px;
       padding: 10px 12px;
       margin-bottom: 12px;
@@ -489,7 +532,7 @@
     .spbt-diagram-title {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent-hover);
+      color: var(--blue-active-dark);
       margin-bottom: 6px;
       display: flex;
       flex-wrap: wrap;
@@ -581,7 +624,7 @@
     }
 
     .toggle-switch input:checked + .toggle-slider {
-      background-color: var(--accent);
+      background-color: var(--blue-active);
     }
 
     .toggle-switch input:checked + .toggle-slider::before {
@@ -615,9 +658,9 @@
     }
 
     .border-style-btn.active {
-      border-color: var(--accent);
-      background-color: #f8fffc;
-      color: var(--accent-hover);
+      border-color: var(--blue-active);
+      background-color: var(--blue-active-bg);
+      color: var(--blue-active-dark);
       font-weight: 700;
     }
 
@@ -665,7 +708,7 @@
     }
 
     .swatch-btn.active {
-      outline: 2.5px solid var(--accent);
+      outline: 2.5px solid var(--blue-active);
       outline-offset: 2px;
     }
 
@@ -686,10 +729,10 @@
     }
 
     .swatch-white-pill.active {
-      border-color: var(--accent);
-      outline: 2px solid var(--accent);
+      border-color: var(--blue-active);
+      outline: 2px solid var(--blue-active);
       outline-offset: 1px;
-      color: var(--accent-hover);
+      color: var(--blue-active-dark);
     }
 
     .swatch-white-dot {
@@ -736,6 +779,8 @@
     }
 
     .preview-toolbar {
+      position: relative;
+      z-index: 25;
       background-color: #ffffff;
       border-bottom: 1px solid var(--ui-border);
       padding: 10px 14px;
@@ -779,12 +824,14 @@
     }
 
     .zoom-btn.active {
-      background-color: var(--accent);
+      background-color: var(--blue-active);
       color: #ffffff;
       font-weight: 700;
     }
 
     .preview-guide-strip {
+      position: relative;
+      z-index: 25;
       background-color: #ffffff;
       border-bottom: 1px solid var(--ui-border);
       padding: 8px 14px;
@@ -799,6 +846,8 @@
     }
 
     .preview-viewport {
+      position: relative;
+      z-index: 1;
       width: 100%;
       overflow: auto;
       padding: 20px 14px;
@@ -812,13 +861,17 @@
     #a4-scale-wrapper {
       display: inline-block;
       position: relative;
+      z-index: 1;
       text-align: left;
       vertical-align: top;
       margin: 0 auto;
+      overflow: hidden;
     }
 
     /* Mod Semakan Pratonton Penuh (Review Overlay) */
     .review-banner {
+      position: relative;
+      z-index: 30;
       background-color: #ffffff;
       border-bottom: 1.5px solid var(--ui-border-strong);
       padding: 10px 16px;
@@ -846,7 +899,7 @@
     body.review-mode #previewColumn {
       position: fixed !important;
       inset: 0 !important;
-      z-index: 40 !important;
+      z-index: 50 !important;
       width: 100vw !important;
       height: 100vh !important;
       background-color: #ffffff !important;
@@ -908,7 +961,7 @@
       -webkit-print-color-adjust: exact !important;
     }
 
-    /* Pembaris Kalibrasi Fizikal 5.0cm (50mm) di Margin Atas A4 */
+    /* Pembaris Kalibrasi Fizikal 5.0cm (50mm) di Margin Atas A4 (.no-print) */
     .a4-top-calibration {
       position: absolute;
       top: 3mm;
@@ -1034,30 +1087,27 @@
     }
 
     /* 4 Gaya Bingkai Pilihan (Templat 1 & 2) */
-    /* 1. Bingkai Berganda Klasik */
     .border-style-double {
       border: 1.5pt solid var(--sticker-border-color);
-      padding: 1.3mm;
+      padding: 1.2mm;
     }
     .border-style-double .sticker-frame {
       border: 0.85pt solid var(--sticker-border-color);
-      padding: 1.5mm 2.3mm;
+      padding: 1.8mm 2.5mm;
     }
 
-    /* 2. Garis Tunggal */
     .border-style-single {
       border: 1.8pt solid var(--sticker-border-color);
-      padding: 2.3mm 2.8mm;
+      padding: 2.2mm 2.8mm;
     }
     .border-style-single .sticker-frame {
       border: none;
       padding: 0;
     }
 
-    /* 3. Penjuru Moden (Corner Brackets) */
     .border-style-corner {
       border: 0.5pt dashed #cbd5e1;
-      padding: 2.3mm 2.8mm;
+      padding: 2.2mm 2.8mm;
     }
     .border-style-corner .sticker-frame {
       border: none;
@@ -1094,10 +1144,9 @@
       border-right: 2pt solid var(--sticker-border-color);
     }
 
-    /* 4. Tiada Bingkai */
     .border-style-none {
       border: none;
-      padding: 2.3mm 2.8mm;
+      padding: 2.2mm 2.8mm;
     }
     .border-style-none .sticker-frame {
       border: none;
@@ -1118,31 +1167,70 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      line-height: 1.22;
     }
 
     .sticker-t1 .sticker-inner-content {
-      gap: 1.25mm;
+      line-height: 1.25;
     }
 
     .sticker-t2 .sticker-inner-content {
-      gap: 1.9mm;
+      line-height: 1.28;
+    }
+
+    /* Pilihan Jarak Baris (Lega & Jelas [Lalai], Sederhana, Rapat) */
+    .sticker-inner-content.spacing-relaxed {
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .sticker-t1 .sticker-inner-content.spacing-relaxed {
+      padding: 0.4mm 0;
+    }
+
+    .sticker-t2 .sticker-inner-content.spacing-relaxed {
+      padding: 0.8mm 0;
+    }
+
+    .sticker-inner-content.spacing-medium {
+      height: auto;
+      justify-content: center;
+    }
+
+    .sticker-t1 .sticker-inner-content.spacing-medium {
+      gap: 2.2mm;
+    }
+
+    .sticker-t2 .sticker-inner-content.spacing-medium {
+      gap: 3.2mm;
+    }
+
+    .sticker-inner-content.spacing-tight {
+      height: auto;
+      justify-content: center;
+    }
+
+    .sticker-t1 .sticker-inner-content.spacing-tight {
+      gap: 1.1mm;
+    }
+
+    .sticker-t2 .sticker-inner-content.spacing-tight {
+      gap: 1.7mm;
     }
 
     .sticker-row {
       display: grid;
-      column-gap: 2mm;
       align-items: start;
       width: 100%;
     }
 
     .sticker-t1 .sticker-row {
-      grid-template-columns: 6.1em 1fr;
+      grid-template-columns: 21mm 1fr;
+      column-gap: 2.5mm;
     }
 
     .sticker-t2 .sticker-row {
-      grid-template-columns: 10.4em 1fr;
+      grid-template-columns: 37mm 1fr;
+      column-gap: 3mm;
     }
 
     .sticker-label {
@@ -1198,7 +1286,6 @@
       row-gap: 0mm;
     }
 
-    /* Susunan Rapat Bersambung (border-collapse supaya garis antara baris tidak berganda) */
     .grid-t3.spbt-layout-joined {
       row-gap: 0mm;
     }
@@ -1207,7 +1294,6 @@
       border-top: none !important;
     }
 
-    /* Susunan Berjarak Potong 2mm */
     .grid-t3.spbt-layout-spaced {
       row-gap: 2mm;
     }
@@ -1235,7 +1321,6 @@
       -webkit-print-color-adjust: exact !important;
     }
 
-    /* Gaya Garisan 1: Garis Penuh 4 Kotak (1px) */
     .spbt-line-solid-1px {
       border: 1px solid var(--sticker-border-color);
     }
@@ -1246,7 +1331,6 @@
       border-right: none;
     }
 
-    /* Gaya Garisan 2: Garis Tebal (1.5px) */
     .spbt-line-solid-bold {
       border: 1.5px solid var(--sticker-border-color);
     }
@@ -1257,7 +1341,6 @@
       border-right: none;
     }
 
-    /* Gaya Garisan 3: Garis Luar Sahaja */
     .spbt-line-outer-only {
       border: 1px solid var(--sticker-border-color);
     }
@@ -1265,7 +1348,6 @@
       border-right: none;
     }
 
-    /* Gaya Garisan 4: Tiada Garisan */
     .spbt-line-none {
       border: none;
     }
@@ -1376,7 +1458,6 @@
       border-top: 0.6pt dashed #cbd5e1;
     }
 
-    /* Susunan Rapat Bersambung (0mm) */
     .t4-spacing-joined .t4-block-nama,
     .t4-spacing-joined .t4-block-kelas,
     .t4-spacing-joined .t4-block-sidebyside {
@@ -1429,13 +1510,16 @@
       padding-right: 1.5mm;
     }
 
-    /* 3 Gaya Garisan Kotak Templat 4 */
     .nk-line-single {
       border: 1pt solid var(--sticker-border-color);
     }
 
     .nk-line-dashed {
       border: 0.85pt dashed var(--sticker-border-color);
+    }
+
+    .nk-line-double {
+      border: 1.5pt double var(--sticker-border-color);
     }
 
     .nk-line-none {
@@ -1451,9 +1535,9 @@
     }
 
     .capacity-pill-ok {
-      background-color: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #047857;
+      background-color: var(--blue-active-bg);
+      border: 1px solid var(--blue-active-border);
+      color: var(--blue-active-dark);
       border-radius: 10px;
       padding: 8px 11px;
       font-size: 0.73rem;
@@ -1479,7 +1563,7 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      z-index: 50;
+      z-index: 80;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1615,13 +1699,13 @@
       </div>
 
       <div class="header-actions">
-        <button type="button" id="btnDownloadHtml" class="btn">
+        <button type="button" id="btnDownloadHtml" data-action="download-html" class="btn">
           <span>Muat Turun Fail HTML</span>
         </button>
-        <button type="button" id="btnHeaderReview" class="btn">
+        <button type="button" id="btnHeaderReview" data-action="open-review" class="btn">
           <span>Semak Pratonton Penuh (Review)</span>
         </button>
-        <button type="button" id="btnHeaderPrint" class="btn btn-primary">
+        <button type="button" id="btnHeaderPrint" data-action="print" class="btn btn-primary">
           <span>Cetak / Simpan PDF (Print)</span>
         </button>
       </div>
@@ -1635,7 +1719,7 @@
     <div class="workspace-grid">
 
       <!-- ====================================================================
-           LAJUR KIRI: PANEL KAWALAN INTERAKTIF (TIDAK MENGGANGGU FOKUS INPUT)
+           LAJUR KIRI: PANEL KAWALAN INTERAKTIF (Z-INDEX 20)
            ==================================================================== -->
       <div id="editorColumn" class="no-print">
 
@@ -1643,40 +1727,52 @@
         <section class="control-card">
           <div class="card-header-row">
             <h2 class="card-title">1. Pilih Templat Label A4</h2>
-            <span class="badge-pill">Ukuran Fizikal Terkunci</span>
+            <span id="activeTemplateIndicator" class="badge-pill">Aktif: Templat 1 — Buku Aktiviti</span>
           </div>
 
           <div class="template-grid">
-            <button type="button" id="btnSelectT1" class="tpl-card-btn active">
+            <button type="button" id="btnTpl1" data-tpl="1" class="tpl-btn active">
               <div class="tpl-card-top">
-                <span class="tpl-tag">Templat 1</span>
+                <span class="tpl-tag-wrap">
+                  <span class="tpl-tag">Templat 1</span>
+                  <span class="tpl-active-badge">AKTIF</span>
+                </span>
                 <span class="tpl-size-badge">9.0cm × 3.5cm</span>
               </div>
               <div class="tpl-name">Buku Aktiviti</div>
               <p class="tpl-desc">Nama, Tahun &amp; Sekolah. Susunan tepat <strong>14 keping</strong> (2 × 7) atas A4.</p>
             </button>
 
-            <button type="button" id="btnSelectT2" class="tpl-card-btn">
+            <button type="button" id="btnTpl2" data-tpl="2" class="tpl-btn">
               <div class="tpl-card-top">
-                <span class="tpl-tag">Templat 2</span>
+                <span class="tpl-tag-wrap">
+                  <span class="tpl-tag">Templat 2</span>
+                  <span class="tpl-active-badge">AKTIF</span>
+                </span>
                 <span class="tpl-size-badge">11.0cm × 5.0cm</span>
               </div>
               <div class="tpl-name">Buku Latihan</div>
               <p class="tpl-desc">Nama, Tahun, Mata Pelajaran &amp; Nama Guru. Susunan tepat <strong>5 keping</strong> (1 × 5) atas A4.</p>
             </button>
 
-            <button type="button" id="btnSelectT3" class="tpl-card-btn">
+            <button type="button" id="btnTpl3" data-tpl="3" class="tpl-btn">
               <div class="tpl-card-top">
-                <span class="tpl-tag">Templat 3</span>
+                <span class="tpl-tag-wrap">
+                  <span class="tpl-tag">Templat 3</span>
+                  <span class="tpl-active-badge">AKTIF</span>
+                </span>
                 <span class="tpl-size-badge">12.5cm × 1.0cm</span>
               </div>
               <div class="tpl-name">Buku Teks SPBT</div>
               <p class="tpl-desc">Jalur 1 baris (<strong>1.5cm | 2.5cm | 7.0cm | 1.5cm</strong>) untuk jadual SPBT buku teks.</p>
             </button>
 
-            <button type="button" id="btnSelectT4" class="tpl-card-btn">
+            <button type="button" id="btnTpl4" data-tpl="4" class="tpl-btn">
               <div class="tpl-card-top">
-                <span class="tpl-tag">Templat 4</span>
+                <span class="tpl-tag-wrap">
+                  <span class="tpl-tag">Templat 4</span>
+                  <span class="tpl-active-badge">AKTIF</span>
+                </span>
                 <span class="tpl-size-badge">8.0×0.8 &amp; 3.5×0.8cm</span>
               </div>
               <div class="tpl-name">Sticker Nama &amp; Kelas</div>
@@ -1689,7 +1785,7 @@
         <section class="control-card">
           <div class="card-header-row">
             <h2 class="card-title">2. Isi Maklumat Sticker</h2>
-            <button type="button" id="btnResetAll" class="btn btn-danger-soft">
+            <button type="button" id="btnResetAll" data-action="clear-all" class="btn btn-danger-soft">
               <span>Kosongkan Semua Input</span>
             </button>
           </div>
@@ -1707,11 +1803,11 @@
             </div>
           </div>
 
-          <!-- BAHAGIAN KHUSUS TEMPLAT 1: BUKU AKTIVITI -->
-          <div id="fieldsTemplate1">
+          <!-- PANEL INPUT TEMPLAT 1: BUKU AKTIVITI (#panel-tpl-1) -->
+          <div id="panel-tpl-1">
             <div class="sub-header-bar">
               <span class="sub-header-title">Tetapan Buku Aktiviti (14 Keping)</span>
-              <button type="button" id="btnClearT1" class="btn btn-danger-soft">
+              <button type="button" id="btnClearT1" data-action="clear-t1" class="btn btn-danger-soft">
                 <span>Kosongkan Templat 1</span>
               </button>
             </div>
@@ -1724,11 +1820,11 @@
             </div>
           </div>
 
-          <!-- BAHAGIAN KHUSUS TEMPLAT 2: BUKU LATIHAN -->
-          <div id="fieldsTemplate2" class="hidden">
+          <!-- PANEL INPUT TEMPLAT 2: BUKU LATIHAN (#panel-tpl-2) -->
+          <div id="panel-tpl-2" class="hidden">
             <div class="sub-header-bar">
               <span class="sub-header-title">Tetapan Buku Latihan (5 Keping)</span>
-              <button type="button" id="btnClearT2" class="btn btn-danger-soft">
+              <button type="button" id="btnClearT2" data-action="clear-t2" class="btn btn-danger-soft">
                 <span>Kosongkan Templat 2</span>
               </button>
             </div>
@@ -1736,11 +1832,11 @@
             <div class="mode-box">
               <span class="field-label" style="margin-bottom:0;">Pilih Mod Isian (5 Keping A4):</span>
               <div class="mode-grid">
-                <button type="button" id="btnModeSame" class="mode-btn active">
+                <button type="button" id="btnModeSame" data-action="switch-t2mode" data-t2mode="same" class="mode-btn active">
                   <div class="mode-btn-title">Mod A: Sama Semua (5 Keping)</div>
                   <div class="mode-btn-sub">1 borang mengisi kesemua 5 petak</div>
                 </button>
-                <button type="button" id="btnModeMulti" class="mode-btn">
+                <button type="button" id="btnModeMulti" data-action="switch-t2mode" data-t2mode="multi" class="mode-btn">
                   <div class="mode-btn-title">Mod B: Pelbagai Subjek &amp; Guru (5 Berbeza)</div>
                   <div class="mode-btn-sub">5 baris input berasingan (Baris 1 hingga 5)</div>
                 </button>
@@ -1763,7 +1859,7 @@
             <div id="panelModeMulti" class="hidden">
               <div class="info-note" style="margin-bottom:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
                 <span>Isi maklumat bagi setiap baris (Baris 1 hingga Baris 5):</span>
-                <button type="button" id="btnCopySlot1ToAll" class="btn-white-reset">
+                <button type="button" id="btnCopySlot1ToAll" data-action="copy-slot1" class="btn-white-reset">
                   Salin Nama &amp; Tahun Baris 1 ke Semua
                 </button>
               </div>
@@ -1852,11 +1948,11 @@
             </div>
           </div>
 
-          <!-- BAHAGIAN KHUSUS TEMPLAT 3: BUKU TEKS SPBT (12.5cm x 1.0cm) -->
-          <div id="fieldsTemplate3" class="hidden">
+          <!-- PANEL INPUT TEMPLAT 3: BUKU TEKS SPBT (#panel-tpl-3) -->
+          <div id="panel-tpl-3" class="hidden">
             <div class="sub-header-bar">
               <span class="sub-header-title">Tetapan Buku Teks SPBT (12.5cm × 1.0cm)</span>
-              <button type="button" id="btnClearT3" class="btn btn-danger-soft">
+              <button type="button" id="btnClearT3" data-action="clear-t3" class="btn btn-danger-soft">
                 <span>Kosongkan Templat 3</span>
               </button>
             </div>
@@ -1929,11 +2025,11 @@
             </div>
           </div>
 
-          <!-- BAHAGIAN KHUSUS TEMPLAT 4: STICKER NAMA (8.0x0.8cm) & KELAS (3.5x0.8cm) -->
-          <div id="fieldsTemplate4" class="hidden">
+          <!-- PANEL INPUT TEMPLAT 4: STICKER NAMA & KELAS (#panel-tpl-4) -->
+          <div id="panel-tpl-4" class="hidden">
             <div class="sub-header-bar">
               <span class="sub-header-title">Tetapan Sticker Nama &amp; Kelas</span>
-              <button type="button" id="btnClearT4" class="btn btn-danger-soft">
+              <button type="button" id="btnClearT4" data-action="clear-t4" class="btn btn-danger-soft">
                 <span>Kosongkan Templat 4</span>
               </button>
             </div>
@@ -1941,19 +2037,19 @@
             <div class="mode-box">
               <span class="field-label" style="margin-bottom:0;">Pilih Mod Susunan Kertas A4:</span>
               <div class="mode-grid">
-                <button type="button" data-t4-mode="mix-top-bottom" class="t4-mode-btn mode-btn active">
+                <button type="button" data-action="switch-t4mode" data-t4mode="mix-top-bottom" class="t4-mode-btn mode-btn active">
                   <div class="mode-btn-title">1. Campur Atas &amp; Bawah</div>
                   <div class="mode-btn-sub">Atas Nama (2 lajur) &amp; Bawah Kelas (4 lajur)</div>
                 </button>
-                <button type="button" data-t4-mode="mix-side-by-side" class="t4-mode-btn mode-btn">
+                <button type="button" data-action="switch-t4mode" data-t4mode="mix-side-by-side" class="t4-mode-btn mode-btn">
                   <div class="mode-btn-title">2. Campur Sebelah-Menyebelah</div>
                   <div class="mode-btn-sub">1 Nama (kiri) + 4mm + 1 Kelas (kanan)</div>
                 </button>
-                <button type="button" data-t4-mode="only-nama" class="t4-mode-btn mode-btn">
+                <button type="button" data-action="switch-t4mode" data-t4mode="only-nama" class="t4-mode-btn mode-btn">
                   <div class="mode-btn-title">3. Asing: Nama Sahaja</div>
                   <div class="mode-btn-sub">2 lajur × N baris (8.0cm × 0.8cm)</div>
                 </button>
-                <button type="button" data-t4-mode="only-kelas" class="t4-mode-btn mode-btn">
+                <button type="button" data-action="switch-t4mode" data-t4mode="only-kelas" class="t4-mode-btn mode-btn">
                   <div class="mode-btn-title">4. Asing: Kelas Sahaja</div>
                   <div class="mode-btn-sub">4 lajur × M baris (3.5cm × 0.8cm)</div>
                 </button>
@@ -1970,7 +2066,6 @@
               <input type="text" id="inputT4Kelas" value="" placeholder="Taip kelas / tahun di sini..." autocomplete="off" class="text-input" />
             </div>
 
-            <!-- Kawalan Baris untuk Mod Campur Atas & Bawah -->
             <div id="t4ControlsTopBottom" class="two-col-grid">
               <div>
                 <label for="selectT4RowsNama" class="field-label">Baris Nama (2 Lajur/Baris)</label>
@@ -1982,7 +2077,6 @@
               </div>
             </div>
 
-            <!-- Kawalan Baris untuk Mod Sebelah-Menyebelah / Asing Nama / Asing Kelas -->
             <div id="t4ControlsSingleRows" class="field-group hidden">
               <label id="lblT4SingleRows" for="selectT4RowsSingle" class="field-label">Bilangan Baris (1–25 Baris)</label>
               <select id="selectT4RowsSingle" class="select-input"></select>
@@ -2000,6 +2094,7 @@
                 <label for="selectT4LineStyle" class="field-label">Gaya Garisan Kotak</label>
                 <select id="selectT4LineStyle" class="select-input">
                   <option value="single" selected>Garis Tunggal</option>
+                  <option value="double">Garis Berganda</option>
                   <option value="dashed">Garis Putus-Putus Potong</option>
                   <option value="none">Tiada Garisan</option>
                 </select>
@@ -2015,7 +2110,7 @@
             </div>
 
             <div id="t4CapacityBadge" class="capacity-pill-ok">
-              Kapasiti A4: 0mm digunakan daripada 273mm ruang boleh cetak.
+              Kapasiti A4: 0mm / 273mm ruang boleh cetak.
             </div>
           </div>
         </section>
@@ -2024,6 +2119,9 @@
         <section class="control-card">
           <div class="card-header-row">
             <h2 class="card-title">3. Tulisan, Bingkai &amp; Warna</h2>
+            <button type="button" id="btnResetStyles" data-action="reset-styles" class="btn-white-reset">
+              Set Semula Gaya Lalai
+            </button>
           </div>
 
           <div class="two-col-grid">
@@ -2031,25 +2129,34 @@
               <label for="selectFontFamily" class="field-label">Jenis Tulisan (8 Fon Sistem)</label>
               <select id="selectFontFamily" class="select-input">
                 <option value="Arial, Helvetica, sans-serif" selected>1. Arial</option>
-                <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">2. Segoe UI</option>
-                <option value="Verdana, Geneva, sans-serif">3. Verdana</option>
-                <option value="Tahoma, Geneva, sans-serif">4. Tahoma</option>
-                <option value="'Trebuchet MS', Helvetica, sans-serif">5. Trebuchet MS</option>
-                <option value="'Times New Roman', Times, serif">6. Times New Roman</option>
-                <option value="Georgia, serif">7. Georgia</option>
+                <option value="Verdana, Geneva, sans-serif">2. Verdana</option>
+                <option value="Tahoma, Geneva, sans-serif">3. Tahoma</option>
+                <option value="Calibri, 'Segoe UI', Tahoma, Geneva, sans-serif">4. Segoe UI / Calibri</option>
+                <option value="'Times New Roman', Times, serif">5. Times New Roman</option>
+                <option value="Georgia, serif">6. Georgia</option>
+                <option value="'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif">7. Comic Sans MS</option>
                 <option value="'Courier New', Courier, monospace">8. Courier New</option>
               </select>
             </div>
 
             <div>
-              <label for="selectFontSize" class="field-label">Mod Saiz Tulisan</label>
+              <label for="selectFontSize" class="field-label">Saiz Tulisan (+ Auto-Fit)</label>
               <select id="selectFontSize" class="select-input">
-                <option value="auto" selected>Auto-Fit (Ikut Kotak)</option>
-                <option value="small">Kecil</option>
-                <option value="medium">Sederhana</option>
-                <option value="large">Besar</option>
+                <option value="auto" selected>Auto (11.5pt / 12.5pt + Auto-Fit)</option>
+                <option value="small">Kecil (10pt / 11pt)</option>
+                <option value="medium">Sederhana (11.5pt / 12.5pt)</option>
+                <option value="large">Besar (13pt / 14pt)</option>
               </select>
             </div>
+          </div>
+
+          <div id="rowSpacingControlGroup" class="field-group">
+            <label for="selectRowSpacing" class="field-label">Jarak Baris Dalam Kotak (Buku Aktiviti &amp; Buku Latihan)</label>
+            <select id="selectRowSpacing" class="select-input">
+              <option value="relaxed" selected>Lega &amp; Jelas — Agihan Sekata Penuh Kotak (Lalai)</option>
+              <option value="medium">Sederhana — Jarak Baris Seimbang</option>
+              <option value="tight">Rapat — Susunan Padat</option>
+            </select>
           </div>
 
           <div class="toggle-row">
@@ -2067,10 +2174,10 @@
           <div id="borderStyleControlGroup" class="field-group">
             <span class="field-label">Gaya Bingkai Kotak (Buku Aktiviti &amp; Buku Latihan)</span>
             <div class="border-style-grid">
-              <button type="button" data-border-style="double" class="border-style-btn active">Bingkai Berganda Klasik</button>
-              <button type="button" data-border-style="single" class="border-style-btn">Garis Tunggal</button>
-              <button type="button" data-border-style="corner" class="border-style-btn">Penjuru Moden</button>
-              <button type="button" data-border-style="none" class="border-style-btn">Tiada Bingkai</button>
+              <button type="button" data-action="set-border-style" data-border-style="double" class="border-style-btn active">Bingkai Berganda Klasik</button>
+              <button type="button" data-action="set-border-style" data-border-style="single" class="border-style-btn">Garis Tunggal</button>
+              <button type="button" data-action="set-border-style" data-border-style="corner" class="border-style-btn">Penjuru Moden</button>
+              <button type="button" data-action="set-border-style" data-border-style="none" class="border-style-btn">Tiada Bingkai</button>
             </div>
           </div>
 
@@ -2078,19 +2185,19 @@
           <div class="color-panel">
             <div class="color-panel-head">
               <span class="color-panel-title">Warna Latar Petak</span>
-              <button type="button" id="btnSetWhiteBg" class="btn-white-reset">
+              <button type="button" id="btnSetWhiteBg" data-action="set-white-bg" class="btn-white-reset">
                 Set Putih (#FFFFFF)
               </button>
             </div>
             <div class="swatch-row">
-              <button type="button" id="swatchBgWhite" data-bg-color="#ffffff" class="bg-swatch swatch-white-pill active" title="Putih Bersih (#FFFFFF)">
+              <button type="button" id="swatchBgWhite" data-action="set-bg-color" data-bg-color="#ffffff" class="bg-swatch swatch-white-pill active" title="Putih Bersih (#FFFFFF)">
                 <span class="swatch-white-dot"></span>
                 <span>Putih #FFFFFF</span>
               </button>
-              <button type="button" data-bg-color="#fef9c3" class="bg-swatch swatch-btn" style="background-color:#fef9c3;" title="Kuning Lembut"></button>
-              <button type="button" data-bg-color="#e0f2fe" class="bg-swatch swatch-btn" style="background-color:#e0f2fe;" title="Biru Lembut"></button>
-              <button type="button" data-bg-color="#fce7f3" class="bg-swatch swatch-btn" style="background-color:#fce7f3;" title="Merah Jambu Lembut"></button>
-              <button type="button" data-bg-color="#dcfce7" class="bg-swatch swatch-btn" style="background-color:#dcfce7;" title="Hijau Pudina"></button>
+              <button type="button" data-action="set-bg-color" data-bg-color="#fef9c3" class="bg-swatch swatch-btn" style="background-color:#fef9c3;" title="Kuning Lembut"></button>
+              <button type="button" data-action="set-bg-color" data-bg-color="#e0f2fe" class="bg-swatch swatch-btn" style="background-color:#e0f2fe;" title="Biru Lembut"></button>
+              <button type="button" data-action="set-bg-color" data-bg-color="#fce7f3" class="bg-swatch swatch-btn" style="background-color:#fce7f3;" title="Merah Jambu Lembut"></button>
+              <button type="button" data-action="set-bg-color" data-bg-color="#dcfce7" class="bg-swatch swatch-btn" style="background-color:#dcfce7;" title="Hijau Pudina"></button>
               <label class="color-picker-wrap" title="Pilih Warna Latar Bebas">
                 <input type="color" id="pickerBgColor" value="#ffffff" />
               </label>
@@ -2103,11 +2210,11 @@
               <span class="color-panel-title">Warna Teks</span>
             </div>
             <div class="swatch-row">
-              <button type="button" data-text-color="#000000" class="text-swatch swatch-btn active" style="background-color:#000000;" title="Hitam (#000000)"></button>
-              <button type="button" data-text-color="#1e3a8a" class="text-swatch swatch-btn" style="background-color:#1e3a8a;" title="Biru Gelap"></button>
-              <button type="button" data-text-color="#14532d" class="text-swatch swatch-btn" style="background-color:#14532d;" title="Hijau Gelap"></button>
-              <button type="button" data-text-color="#581c87" class="text-swatch swatch-btn" style="background-color:#581c87;" title="Ungu Gelap"></button>
-              <button type="button" data-text-color="#7f1d1d" class="text-swatch swatch-btn" style="background-color:#7f1d1d;" title="Merah Hati"></button>
+              <button type="button" data-action="set-text-color" data-text-color="#000000" class="text-swatch swatch-btn active" style="background-color:#000000;" title="Hitam (#000000)"></button>
+              <button type="button" data-action="set-text-color" data-text-color="#1e3a8a" class="text-swatch swatch-btn" style="background-color:#1e3a8a;" title="Biru Gelap"></button>
+              <button type="button" data-action="set-text-color" data-text-color="#14532d" class="text-swatch swatch-btn" style="background-color:#14532d;" title="Hijau Gelap"></button>
+              <button type="button" data-action="set-text-color" data-text-color="#581c87" class="text-swatch swatch-btn" style="background-color:#581c87;" title="Ungu Gelap"></button>
+              <button type="button" data-action="set-text-color" data-text-color="#7f1d1d" class="text-swatch swatch-btn" style="background-color:#7f1d1d;" title="Merah Hati"></button>
               <label class="color-picker-wrap" title="Pilih Warna Teks Bebas">
                 <input type="color" id="pickerTextColor" value="#000000" />
               </label>
@@ -2120,11 +2227,11 @@
               <span class="color-panel-title">Warna Garis / Bingkai</span>
             </div>
             <div class="swatch-row">
-              <button type="button" data-border-color="#000000" class="border-swatch swatch-btn active" style="background-color:#000000;" title="Hitam (#000000)"></button>
-              <button type="button" data-border-color="#64748b" class="border-swatch swatch-btn" style="background-color:#64748b;" title="Kelabu Halus"></button>
-              <button type="button" data-border-color="#1e3a8a" class="border-swatch swatch-btn" style="background-color:#1e3a8a;" title="Biru Gelap"></button>
-              <button type="button" data-border-color="#14532d" class="border-swatch swatch-btn" style="background-color:#14532d;" title="Hijau Gelap"></button>
-              <button type="button" data-border-color="#7f1d1d" class="border-swatch swatch-btn" style="background-color:#7f1d1d;" title="Merah Hati"></button>
+              <button type="button" data-action="set-border-color" data-border-color="#000000" class="border-swatch swatch-btn active" style="background-color:#000000;" title="Hitam (#000000)"></button>
+              <button type="button" data-action="set-border-color" data-border-color="#64748b" class="border-swatch swatch-btn" style="background-color:#64748b;" title="Kelabu Halus"></button>
+              <button type="button" data-action="set-border-color" data-border-color="#1e3a8a" class="border-swatch swatch-btn" style="background-color:#1e3a8a;" title="Biru Gelap"></button>
+              <button type="button" data-action="set-border-color" data-border-color="#14532d" class="border-swatch swatch-btn" style="background-color:#14532d;" title="Hijau Gelap"></button>
+              <button type="button" data-action="set-border-color" data-border-color="#7f1d1d" class="border-swatch swatch-btn" style="background-color:#7f1d1d;" title="Merah Hati"></button>
               <label class="color-picker-wrap" title="Pilih Warna Garis Bebas">
                 <input type="color" id="pickerBorderColor" value="#000000" />
               </label>
@@ -2148,10 +2255,10 @@
               <span style="color:#b45309; font-weight:700;">• Tetapan Print: Skala 100% / Actual Size &amp; A4 Potret</span>
             </div>
             <div class="header-actions">
-              <button type="button" id="btnCloseFullReview" class="btn">
+              <button type="button" id="btnCloseFullReview" data-action="close-review" class="btn">
                 <span>Tutup Semakan</span>
               </button>
-              <button type="button" id="btnBannerPrint" class="btn btn-primary">
+              <button type="button" id="btnBannerPrint" data-action="print" class="btn btn-primary">
                 <span>Cetak / Simpan PDF (Print)</span>
               </button>
             </div>
@@ -2161,18 +2268,18 @@
           <div id="previewToolbar" class="preview-toolbar no-print">
             <div class="zoom-group">
               <span class="zoom-label">Zum:</span>
-              <button type="button" data-zoom="fit" class="zoom-btn active">Muat Skrin</button>
-              <button type="button" data-zoom="0.5" class="zoom-btn">50%</button>
-              <button type="button" data-zoom="0.75" class="zoom-btn">75%</button>
-              <button type="button" data-zoom="1" class="zoom-btn">100%</button>
-              <button type="button" data-zoom="1.25" class="zoom-btn">125%</button>
+              <button type="button" data-action="set-zoom" data-zoom="fit" class="zoom-btn active">Muat Skrin</button>
+              <button type="button" data-action="set-zoom" data-zoom="0.5" class="zoom-btn">50%</button>
+              <button type="button" data-action="set-zoom" data-zoom="0.75" class="zoom-btn">75%</button>
+              <button type="button" data-action="set-zoom" data-zoom="1" class="zoom-btn">100%</button>
+              <button type="button" data-action="set-zoom" data-zoom="1.25" class="zoom-btn">125%</button>
             </div>
 
             <div class="header-actions">
-              <button type="button" id="btnOpenFullReview" class="btn">
+              <button type="button" id="btnOpenFullReview" data-action="open-review" class="btn">
                 <span>Semak Pratonton Penuh (Review)</span>
               </button>
-              <button type="button" id="btnToolbarPrint" class="btn btn-primary">
+              <button type="button" id="btnToolbarPrint" data-action="print" class="btn btn-primary">
                 <span>Cetak / Simpan PDF (Print)</span>
               </button>
             </div>
@@ -2230,7 +2337,24 @@
        LOGIK JAVASCRIPT (MEMORI SAHAJA, NULL-SAFE, STABIL DOM & AUTO-FIT)
        ======================================================================== -->
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    (function () {
+      /**
+       * Fungsi Pembantu DOM Selamat (Mengelakkan sebarang ralat null)
+       */
+      function qs(sel, root) {
+        return (root || document).querySelector(sel);
+      }
+
+      function qsa(sel, root) {
+        return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+      }
+
+      function on(el, eventName, handler) {
+        if (el && typeof el.addEventListener === 'function') {
+          el.addEventListener(eventName, handler);
+        }
+      }
+
       /**
        * Pemalar Dimensi Kertas A4 pada 96 DPI (210mm x 297mm)
        */
@@ -2242,7 +2366,7 @@
        * Semua medan input bermula 100% kosong ("") tanpa contoh.
        */
       var state = {
-        template: 'T1', // 'T1' | 'T2' | 'T3' | 'T4'
+        template: '1', // '1' | '2' | '3' | '4'
         // Templat 1 & 2
         nama: '',
         tahun: '',
@@ -2274,11 +2398,12 @@
         t4RowsKelas: 10,
         t4RowsSingle: 20,
         t4Spacing: 'spaced', // 'spaced' | 'joined'
-        t4LineStyle: 'single', // 'single' | 'dashed' | 'none'
+        t4LineStyle: 'single', // 'single' | 'double' | 'dashed' | 'none'
         t4Align: 'center', // 'center' | 'left'
         // Kawalan Gaya
         fontFamily: 'Arial, Helvetica, sans-serif',
         fontSizeMode: 'auto', // 'auto' | 'small' | 'medium' | 'large'
+        rowSpacing: 'relaxed', // 'relaxed' | 'medium' | 'tight'
         allCaps: true,
         borderStyle: 'double', // 'double' | 'single' | 'corner' | 'none'
         textColor: '#000000',
@@ -2289,98 +2414,15 @@
       };
 
       /**
-       * Rujukan Elemen DOM dengan Pemeriksaan Selamat (Null-Safe)
-       */
-      var dom = {
-        btnDownloadHtml: document.getElementById('btnDownloadHtml'),
-        btnSelectT1: document.getElementById('btnSelectT1'),
-        btnSelectT2: document.getElementById('btnSelectT2'),
-        btnSelectT3: document.getElementById('btnSelectT3'),
-        btnSelectT4: document.getElementById('btnSelectT4'),
-        sharedT1T2Fields: document.getElementById('sharedT1T2Fields'),
-        fieldsTemplate1: document.getElementById('fieldsTemplate1'),
-        fieldsTemplate2: document.getElementById('fieldsTemplate2'),
-        fieldsTemplate3: document.getElementById('fieldsTemplate3'),
-        fieldsTemplate4: document.getElementById('fieldsTemplate4'),
-        borderStyleControlGroup: document.getElementById('borderStyleControlGroup'),
-        spbtRulerGroup: document.getElementById('spbtRulerGroup'),
-        btnResetAll: document.getElementById('btnResetAll'),
-        btnClearT1: document.getElementById('btnClearT1'),
-        btnClearT2: document.getElementById('btnClearT2'),
-        btnClearT3: document.getElementById('btnClearT3'),
-        btnClearT4: document.getElementById('btnClearT4'),
-        inputNama: document.getElementById('inputNama'),
-        inputTahun: document.getElementById('inputTahun'),
-        inputSekolah: document.getElementById('inputSekolah'),
-        btnModeSame: document.getElementById('btnModeSame'),
-        btnModeMulti: document.getElementById('btnModeMulti'),
-        panelModeSame: document.getElementById('panelModeSame'),
-        panelModeMulti: document.getElementById('panelModeMulti'),
-        btnCopySlot1ToAll: document.getElementById('btnCopySlot1ToAll'),
-        inputSubjekSingle: document.getElementById('inputSubjekSingle'),
-        inputGuruSingle: document.getElementById('inputGuruSingle'),
-        inputSpbtTahun: document.getElementById('inputSpbtTahun'),
-        inputSpbtDarjah: document.getElementById('inputSpbtDarjah'),
-        inputSpbtNama: document.getElementById('inputSpbtNama'),
-        inputSpbtTarikh: document.getElementById('inputSpbtTarikh'),
-        selectSpbtCount: document.getElementById('selectSpbtCount'),
-        selectSpbtLayout: document.getElementById('selectSpbtLayout'),
-        selectSpbtLineStyle: document.getElementById('selectSpbtLineStyle'),
-        selectSpbtNameAlign: document.getElementById('selectSpbtNameAlign'),
-        t4InputNamaGroup: document.getElementById('t4InputNamaGroup'),
-        t4InputKelasGroup: document.getElementById('t4InputKelasGroup'),
-        inputT4Nama: document.getElementById('inputT4Nama'),
-        inputT4Kelas: document.getElementById('inputT4Kelas'),
-        t4ControlsTopBottom: document.getElementById('t4ControlsTopBottom'),
-        t4ControlsSingleRows: document.getElementById('t4ControlsSingleRows'),
-        lblT4SingleRows: document.getElementById('lblT4SingleRows'),
-        selectT4RowsNama: document.getElementById('selectT4RowsNama'),
-        selectT4RowsKelas: document.getElementById('selectT4RowsKelas'),
-        selectT4RowsSingle: document.getElementById('selectT4RowsSingle'),
-        selectT4Spacing: document.getElementById('selectT4Spacing'),
-        selectT4LineStyle: document.getElementById('selectT4LineStyle'),
-        selectT4Align: document.getElementById('selectT4Align'),
-        t4CapacityBadge: document.getElementById('t4CapacityBadge'),
-        selectFontFamily: document.getElementById('selectFontFamily'),
-        selectFontSize: document.getElementById('selectFontSize'),
-        toggleAllCaps: document.getElementById('toggleAllCaps'),
-        btnSetWhiteBg: document.getElementById('btnSetWhiteBg'),
-        swatchBgWhite: document.getElementById('swatchBgWhite'),
-        pickerBgColor: document.getElementById('pickerBgColor'),
-        pickerTextColor: document.getElementById('pickerTextColor'),
-        pickerBorderColor: document.getElementById('pickerBorderColor'),
-        previewScrollViewport: document.getElementById('previewScrollViewport'),
-        a4ScaleWrapper: document.getElementById('a4-scale-wrapper'),
-        a4Sheet: document.getElementById('a4-sheet'),
-        a4GridContainer: document.getElementById('a4GridContainer'),
-        btnOpenFullReview: document.getElementById('btnOpenFullReview'),
-        btnHeaderReview: document.getElementById('btnHeaderReview'),
-        btnCloseFullReview: document.getElementById('btnCloseFullReview'),
-        fullReviewSpecText: document.getElementById('fullReviewSpecText'),
-        btnHeaderPrint: document.getElementById('btnHeaderPrint'),
-        btnToolbarPrint: document.getElementById('btnToolbarPrint'),
-        btnBannerPrint: document.getElementById('btnBannerPrint'),
-        toastContainer: document.getElementById('toastContainer')
-      };
-
-      /**
-       * Pembantu selamat untuk memasang event listener tanpa ralat null
-       */
-      function on(el, eventName, handler) {
-        if (el && typeof el.addEventListener === 'function') {
-          el.addEventListener(eventName, handler);
-        }
-      }
-
-      /**
        * Papar notifikasi ringkas tanpa menggunakan alert(), confirm(), atau prompt()
        */
       function showToast(message) {
-        if (!dom.toastContainer) return;
+        var container = qs('#toastContainer');
+        if (!container) return;
         var toast = document.createElement('div');
         toast.className = 'toast-msg';
         toast.textContent = message;
-        dom.toastContainer.appendChild(toast);
+        container.appendChild(toast);
         window.setTimeout(function () {
           toast.style.opacity = '0';
           window.setTimeout(function () {
@@ -2397,8 +2439,8 @@
       function downloadOfflineHtml() {
         try {
           var docClone = document.documentElement.cloneNode(true);
-          var origInputs = document.querySelectorAll('input');
-          var cloneInputs = docClone.querySelectorAll('input');
+          var origInputs = qsa('input');
+          var cloneInputs = qsa('input', docClone);
           for (var i = 0; i < origInputs.length; i++) {
             if (!cloneInputs[i]) continue;
             if (origInputs[i].type === 'checkbox') {
@@ -2412,12 +2454,12 @@
             }
           }
 
-          var origSelects = document.querySelectorAll('select');
-          var cloneSelects = docClone.querySelectorAll('select');
+          var origSelects = qsa('select');
+          var cloneSelects = qsa('select', docClone);
           for (var j = 0; j < origSelects.length; j++) {
             if (!cloneSelects[j]) continue;
             var selectedVal = origSelects[j].value;
-            var opts = cloneSelects[j].querySelectorAll('option');
+            var opts = qsa('option', cloneSelects[j]);
             for (var k = 0; k < opts.length; k++) {
               if (opts[k].value === selectedVal) {
                 opts[k].setAttribute('selected', 'selected');
@@ -2427,7 +2469,7 @@
             }
           }
 
-          var toastEl = docClone.querySelector('#toastContainer');
+          var toastEl = qs('#toastContainer', docClone);
           if (toastEl) toastEl.innerHTML = '';
 
           var fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
@@ -2441,7 +2483,7 @@
           document.body.removeChild(link);
           window.setTimeout(function () {
             URL.revokeObjectURL(url);
-          }, 1000);
+          }, 10000);
           showToast('Fail HTML luar talian sedang dimuat turun.');
         } catch (err) {
           showToast('Sila gunakan fungsi Simpan Halaman (Save Page) pada pelayar anda.');
@@ -2452,8 +2494,9 @@
        * Isi pilihan bilangan baris SPBT (1 hingga 22 baris, lalai 16)
        */
       function populateSpbtCountOptions() {
-        if (!dom.selectSpbtCount) return;
-        dom.selectSpbtCount.innerHTML = '';
+        var selectEl = qs('#selectSpbtCount');
+        if (!selectEl) return;
+        selectEl.innerHTML = '';
         for (var i = 1; i <= 22; i++) {
           var opt = document.createElement('option');
           opt.value = String(i);
@@ -2461,7 +2504,7 @@
           if (i === state.spbtCount) {
             opt.selected = true;
           }
-          dom.selectSpbtCount.appendChild(opt);
+          selectEl.appendChild(opt);
         }
       }
 
@@ -2469,36 +2512,39 @@
        * Isi pilihan bilangan baris bagi Templat 4: Sticker Nama & Kelas
        */
       function populateT4RowOptions() {
-        if (dom.selectT4RowsNama) {
-          dom.selectT4RowsNama.innerHTML = '';
+        var selNama = qs('#selectT4RowsNama');
+        if (selNama) {
+          selNama.innerHTML = '';
           for (var r1 = 1; r1 <= 20; r1++) {
             var opt1 = document.createElement('option');
             opt1.value = String(r1);
             opt1.textContent = r1 + ' Baris (' + (r1 * 2) + ' keping Nama)';
             if (r1 === state.t4RowsNama) opt1.selected = true;
-            dom.selectT4RowsNama.appendChild(opt1);
+            selNama.appendChild(opt1);
           }
         }
 
-        if (dom.selectT4RowsKelas) {
-          dom.selectT4RowsKelas.innerHTML = '';
+        var selKelas = qs('#selectT4RowsKelas');
+        if (selKelas) {
+          selKelas.innerHTML = '';
           for (var r2 = 1; r2 <= 20; r2++) {
             var opt2 = document.createElement('option');
             opt2.value = String(r2);
             opt2.textContent = r2 + ' Baris (' + (r2 * 4) + ' keping Kelas)';
             if (r2 === state.t4RowsKelas) opt2.selected = true;
-            dom.selectT4RowsKelas.appendChild(opt2);
+            selKelas.appendChild(opt2);
           }
         }
 
-        if (dom.selectT4RowsSingle) {
-          dom.selectT4RowsSingle.innerHTML = '';
+        var selSingle = qs('#selectT4RowsSingle');
+        if (selSingle) {
+          selSingle.innerHTML = '';
           for (var r3 = 1; r3 <= 25; r3++) {
             var opt3 = document.createElement('option');
             opt3.value = String(r3);
             opt3.textContent = r3 + ' Baris';
             if (r3 === state.t4RowsSingle) opt3.selected = true;
-            dom.selectT4RowsSingle.appendChild(opt3);
+            selSingle.appendChild(opt3);
           }
         }
       }
@@ -2517,15 +2563,65 @@
       /**
        * Tetapkan semula warna latar petak kepada Putih Bersih (#FFFFFF)
        */
-      function setBackgroundWhite() {
+      function setBackgroundWhite(silent) {
         state.bgColor = '#ffffff';
-        if (dom.pickerBgColor) dom.pickerBgColor.value = '#ffffff';
-        document.querySelectorAll('.bg-swatch').forEach(function (btn) {
+        var pickerBg = qs('#pickerBgColor');
+        if (pickerBg) pickerBg.value = '#ffffff';
+        qsa('.bg-swatch').forEach(function (btn) {
           btn.classList.remove('active');
         });
-        if (dom.swatchBgWhite) dom.swatchBgWhite.classList.add('active');
-        renderA4Sheet();
-        showToast('Warna latar petak ditetapkan kepada Putih (#FFFFFF).');
+        var swatchWhite = qs('#swatchBgWhite');
+        if (swatchWhite) swatchWhite.classList.add('active');
+        renderA4();
+        if (!silent) {
+          showToast('Warna latar petak ditetapkan kepada Putih (#FFFFFF).');
+        }
+      }
+
+      /**
+       * Tetapkan semula semua gaya tulisan, bingkai & warna kepada tetapan lalai
+       */
+      function resetDefaultStyles() {
+        state.fontFamily = 'Arial, Helvetica, sans-serif';
+        state.fontSizeMode = 'auto';
+        state.rowSpacing = 'relaxed';
+        state.allCaps = true;
+        state.borderStyle = 'double';
+        state.textColor = '#000000';
+        state.borderColor = '#000000';
+        state.bgColor = '#ffffff';
+
+        var selFont = qs('#selectFontFamily');
+        var selSize = qs('#selectFontSize');
+        var selSpace = qs('#selectRowSpacing');
+        var togCaps = qs('#toggleAllCaps');
+        var pBg = qs('#pickerBgColor');
+        var pTxt = qs('#pickerTextColor');
+        var pBrd = qs('#pickerBorderColor');
+
+        if (selFont) selFont.value = state.fontFamily;
+        if (selSize) selSize.value = state.fontSizeMode;
+        if (selSpace) selSpace.value = state.rowSpacing;
+        if (togCaps) togCaps.checked = true;
+        if (pBg) pBg.value = '#ffffff';
+        if (pTxt) pTxt.value = '#000000';
+        if (pBrd) pBrd.value = '#000000';
+
+        qsa('.border-style-btn').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-border-style') === 'double');
+        });
+        qsa('.bg-swatch').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-bg-color') === '#ffffff');
+        });
+        qsa('.text-swatch').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-text-color') === '#000000');
+        });
+        qsa('.border-swatch').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-border-color') === '#000000');
+        });
+
+        renderA4();
+        showToast('Semua tetapan tulisan, bingkai & warna ditetapkan semula ke lalai.');
       }
 
       /**
@@ -2533,14 +2629,13 @@
        */
       function buildStickerBox(data) {
         var box = document.createElement('div');
-        var sizeClass = state.template === 'T1' ? 'sticker-t1' : 'sticker-t2';
+        var sizeClass = state.template === '1' ? 'sticker-t1' : 'sticker-t2';
         var borderClass = 'border-style-' + state.borderStyle;
         var capsClass = state.allCaps ? 'sticker-all-caps' : '';
         box.className = ('sticker-box ' + sizeClass + ' ' + borderClass + ' ' + capsClass).trim();
 
         if (state.borderStyle === 'corner') {
-          var corners = ['corner-tl', 'corner-tr', 'corner-bl', 'corner-br'];
-          corners.forEach(function (cClass) {
+          ['corner-tl', 'corner-tr', 'corner-bl', 'corner-br'].forEach(function (cClass) {
             var mark = document.createElement('span');
             mark.className = 'corner-mark ' + cClass;
             box.appendChild(mark);
@@ -2551,9 +2646,9 @@
         frame.className = 'sticker-frame';
 
         var inner = document.createElement('div');
-        inner.className = 'sticker-inner-content';
+        inner.className = 'sticker-inner-content spacing-' + state.rowSpacing;
 
-        var rows = state.template === 'T1'
+        var rows = state.template === '1'
           ? [
               { label: 'NAMA:', value: data.nama || '' },
               { label: 'TAHUN:', value: data.tahun || '' },
@@ -2589,23 +2684,21 @@
       }
 
       /**
-       * AUTO-FIT TULISAN (Templat 1 & Templat 2)
-       * Mengecilkan saiz tulisan secara berperingkat 0.25pt sehingga minimum 5.5pt
-       * supaya teks panjang muat kemas di dalam petak tanpa mengubah dimensi luar kotak.
+       * AUTO-FIT TULISAN PINTAR (Templat 1: Buku Aktiviti & Templat 2: Buku Latihan)
        */
-      function autoFitText(stickerBox) {
+      function autoFitBoxRows(stickerBox) {
         if (!stickerBox) return;
-        var frame = stickerBox.querySelector('.sticker-frame');
-        var inner = stickerBox.querySelector('.sticker-inner-content');
+        var frame = qs('.sticker-frame', stickerBox);
+        var inner = qs('.sticker-inner-content', stickerBox);
         if (!frame || !inner) return;
 
-        var isT1 = state.template === 'T1';
+        var isT1 = state.template === '1';
         var baseMap = isT1
-          ? { auto: 8.6, small: 7.4, medium: 8.4, large: 9.6 }
-          : { auto: 9.8, small: 8.2, medium: 9.4, large: 11.0 };
+          ? { small: 10.0, auto: 11.5, medium: 11.5, large: 13.0 }
+          : { small: 11.0, auto: 12.5, medium: 12.5, large: 14.0 };
 
         var currentPt = baseMap[state.fontSizeMode] || baseMap.auto;
-        var minPt = 5.5;
+        var minPt = 6.5;
         var stepPt = 0.25;
 
         var frameStyle = window.getComputedStyle(frame);
@@ -2624,17 +2717,27 @@
         while (currentPt > minPt && guard < 45) {
           var heightOverflow = inner.scrollHeight > availHeight + 0.5;
           var widthOverflow = inner.scrollWidth > availWidth + 0.5;
-          var valueWidthOverflow = false;
+          var cellOverflow = false;
 
-          var valSpans = inner.querySelectorAll('.sticker-value');
-          for (var i = 0; i < valSpans.length; i++) {
-            if (valSpans[i].scrollWidth > valSpans[i].clientWidth + 0.5) {
-              valueWidthOverflow = true;
+          var labels = qsa('.sticker-label', inner);
+          for (var l = 0; l < labels.length; l++) {
+            if (labels[l].scrollWidth > labels[l].clientWidth + 0.5) {
+              cellOverflow = true;
               break;
             }
           }
 
-          if (!heightOverflow && !widthOverflow && !valueWidthOverflow) {
+          if (!cellOverflow) {
+            var valSpans = qsa('.sticker-value', inner);
+            for (var i = 0; i < valSpans.length; i++) {
+              if (valSpans[i].scrollWidth > valSpans[i].clientWidth + 0.5) {
+                cellOverflow = true;
+                break;
+              }
+            }
+          }
+
+          if (!heightOverflow && !widthOverflow && !cellOverflow) {
             break;
           }
 
@@ -2647,7 +2750,6 @@
 
       /**
        * Membina 1 jalur SPBT untuk Templat 3: Buku Teks SPBT (125mm x 10mm)
-       * 4 Zon Mendatar: Tahun (15mm) | Darjah (25mm) | Nama Penerima (70mm) | Tarikh Terima (15mm)
        */
       function buildSpbtStrip() {
         var strip = document.createElement('div');
@@ -2685,14 +2787,13 @@
        */
       function autoFitSpbtStrip(stripEl) {
         if (!stripEl) return;
-        var basePtMap = { auto: 9.8, small: 8.0, medium: 9.2, large: 10.8 };
+        var basePtMap = { small: 8.8, auto: 10.2, medium: 10.2, large: 11.4 };
         var startPt = basePtMap[state.fontSizeMode] || basePtMap.auto;
         var minPt = 5.5;
         var stepPt = 0.25;
 
-        var zones = stripEl.querySelectorAll('.spbt-zone');
-        zones.forEach(function (zone) {
-          var textEl = zone.querySelector('.spbt-cell-text');
+        qsa('.spbt-zone', stripEl).forEach(function (zone) {
+          var textEl = qs('.spbt-cell-text', zone);
           if (!textEl || !textEl.textContent) return;
 
           var zStyle = window.getComputedStyle(zone);
@@ -2734,22 +2835,28 @@
         var showKelas = mode !== 'only-nama';
         var isTopBottom = mode === 'mix-top-bottom';
 
-        document.querySelectorAll('.t4-mode-btn').forEach(function (btn) {
-          btn.classList.toggle('active', btn.dataset.t4Mode === mode);
+        qsa('.t4-mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-t4mode') === mode);
         });
 
-        if (dom.t4InputNamaGroup) dom.t4InputNamaGroup.classList.toggle('hidden', !showNama);
-        if (dom.t4InputKelasGroup) dom.t4InputKelasGroup.classList.toggle('hidden', !showKelas);
-        if (dom.t4ControlsTopBottom) dom.t4ControlsTopBottom.classList.toggle('hidden', !isTopBottom);
-        if (dom.t4ControlsSingleRows) dom.t4ControlsSingleRows.classList.toggle('hidden', isTopBottom);
+        var grpNama = qs('#t4InputNamaGroup');
+        var grpKelas = qs('#t4InputKelasGroup');
+        var ctrlTB = qs('#t4ControlsTopBottom');
+        var ctrlSingle = qs('#t4ControlsSingleRows');
+        var lblSingle = qs('#lblT4SingleRows');
 
-        if (dom.lblT4SingleRows) {
+        if (grpNama) grpNama.classList.toggle('hidden', !showNama);
+        if (grpKelas) grpKelas.classList.toggle('hidden', !showKelas);
+        if (ctrlTB) ctrlTB.classList.toggle('hidden', !isTopBottom);
+        if (ctrlSingle) ctrlSingle.classList.toggle('hidden', isTopBottom);
+
+        if (lblSingle) {
           if (mode === 'mix-side-by-side') {
-            dom.lblT4SingleRows.textContent = 'Bilangan Baris (1 Nama + 4mm + 1 Kelas / Baris)';
+            lblSingle.textContent = 'Bilangan Baris (1 Nama + 4mm + 1 Kelas / Baris)';
           } else if (mode === 'only-nama') {
-            dom.lblT4SingleRows.textContent = 'Bilangan Baris (2 Lajur × N Baris)';
+            lblSingle.textContent = 'Bilangan Baris (2 Lajur × N Baris)';
           } else if (mode === 'only-kelas') {
-            dom.lblT4SingleRows.textContent = 'Bilangan Baris (4 Lajur × M Baris)';
+            lblSingle.textContent = 'Bilangan Baris (4 Lajur × M Baris)';
           }
         }
       }
@@ -2779,10 +2886,10 @@
        */
       function autoFitSingleBox(boxEl) {
         if (!boxEl) return;
-        var textEl = boxEl.querySelector('.nk-cell-text');
+        var textEl = qs('.nk-cell-text', boxEl);
         if (!textEl || !textEl.textContent) return;
 
-        var basePtMap = { auto: 9.6, small: 7.8, medium: 9.0, large: 10.6 };
+        var basePtMap = { small: 8.8, auto: 10.0, medium: 10.0, large: 11.2 };
         var currentPt = basePtMap[state.fontSizeMode] || basePtMap.auto;
         var minPt = 5.5;
         var stepPt = 0.25;
@@ -2816,31 +2923,35 @@
       }
 
       /**
-       * Kemas kini penunjuk kapasiti ketinggian halaman A4 masa nyata (mm digunakan daripada 273mm ruang boleh cetak)
+       * Kemas kini penunjuk kapasiti ketinggian halaman A4 masa nyata (mm / 273mm)
        */
       function updateT4CapacityBadge(totalHeightMm, summaryText) {
-        if (!dom.t4CapacityBadge) return;
+        var badge = qs('#t4CapacityBadge');
+        if (!badge) return;
         var maxPrintableMm = 273;
         var roundedMm = Math.round(totalHeightMm * 10) / 10;
 
         if (roundedMm <= maxPrintableMm) {
-          dom.t4CapacityBadge.className = 'capacity-pill-ok';
-          dom.t4CapacityBadge.textContent = 'Kapasiti A4: ' + summaryText + ' • ' + roundedMm + 'mm digunakan daripada 273mm ruang boleh cetak (Muat Selesa)';
+          badge.className = 'capacity-pill-ok';
+          badge.textContent = 'Kapasiti A4: ' + summaryText + ' • ' + roundedMm + 'mm / 273mm ruang boleh cetak (Muat Selesa)';
         } else {
-          dom.t4CapacityBadge.className = 'capacity-pill-warn';
-          dom.t4CapacityBadge.textContent = 'Amaran Kapasiti: ' + roundedMm + 'mm melebihi 273mm ruang boleh cetak! Sila kurangkan bilangan baris.';
+          badge.className = 'capacity-pill-warn';
+          badge.textContent = 'Amaran Kapasiti: ' + roundedMm + 'mm / 273mm melebihi ruang boleh cetak! Sila kurangkan bilangan baris.';
         }
       }
 
       /**
        * Menjana keseluruhan kandungan helaian A4 (#a4-sheet)
        */
-      function renderA4Sheet() {
-        if (!dom.a4GridContainer) return;
+      function renderA4() {
+        var container = qs('#a4GridContainer');
+        if (!container) return;
         applyThemeVariables();
-        dom.a4GridContainer.innerHTML = '';
+        container.innerHTML = '';
 
-        if (state.template === 'T1') {
+        var specTextEl = qs('#fullReviewSpecText');
+
+        if (state.template === '1') {
           var grid1 = document.createElement('div');
           grid1.className = 'grid-t1';
           for (var i = 0; i < 14; i++) {
@@ -2850,14 +2961,14 @@
               sekolah: state.sekolah
             }));
           }
-          dom.a4GridContainer.appendChild(grid1);
-          dom.a4GridContainer.querySelectorAll('.sticker-box').forEach(function (box) {
-            autoFitText(box);
+          container.appendChild(grid1);
+          qsa('.sticker-box', container).forEach(function (box) {
+            autoFitBoxRows(box);
           });
-          if (dom.fullReviewSpecText) {
-            dom.fullReviewSpecText.textContent = 'Kertas A4 (210mm × 297mm) • Buku Aktiviti: 9.0cm × 3.5cm (14 Keping)';
+          if (specTextEl) {
+            specTextEl.textContent = 'Kertas A4 (210mm × 297mm) • Buku Aktiviti: 9.0cm × 3.5cm (14 Keping)';
           }
-        } else if (state.template === 'T2') {
+        } else if (state.template === '2') {
           var grid2 = document.createElement('div');
           grid2.className = 'grid-t2';
           for (var j = 0; j < 5; j++) {
@@ -2877,28 +2988,28 @@
                 };
             grid2.appendChild(buildStickerBox(stickerData));
           }
-          dom.a4GridContainer.appendChild(grid2);
-          dom.a4GridContainer.querySelectorAll('.sticker-box').forEach(function (box) {
-            autoFitText(box);
+          container.appendChild(grid2);
+          qsa('.sticker-box', container).forEach(function (box) {
+            autoFitBoxRows(box);
           });
-          if (dom.fullReviewSpecText) {
-            dom.fullReviewSpecText.textContent = 'Kertas A4 (210mm × 297mm) • Buku Latihan: 11.0cm × 5.0cm (5 Keping)';
+          if (specTextEl) {
+            specTextEl.textContent = 'Kertas A4 (210mm × 297mm) • Buku Latihan: 11.0cm × 5.0cm (5 Keping)';
           }
-        } else if (state.template === 'T3') {
+        } else if (state.template === '3') {
           var grid3 = document.createElement('div');
           grid3.className = 'grid-t3 spbt-layout-' + state.spbtLayout;
           var count = Math.max(1, Math.min(22, Number(state.spbtCount) || 16));
           for (var k = 0; k < count; k++) {
             grid3.appendChild(buildSpbtStrip());
           }
-          dom.a4GridContainer.appendChild(grid3);
-          dom.a4GridContainer.querySelectorAll('.spbt-strip').forEach(function (strip) {
+          container.appendChild(grid3);
+          qsa('.spbt-strip', container).forEach(function (strip) {
             autoFitSpbtStrip(strip);
           });
-          if (dom.fullReviewSpecText) {
-            dom.fullReviewSpecText.textContent = 'Kertas A4 (210mm × 297mm) • Buku Teks SPBT: 12.5cm × 1.0cm (' + count + ' Baris)';
+          if (specTextEl) {
+            specTextEl.textContent = 'Kertas A4 (210mm × 297mm) • Buku Teks SPBT: 12.5cm × 1.0cm (' + count + ' Baris)';
           }
-        } else if (state.template === 'T4') {
+        } else if (state.template === '4') {
           var wrapper4 = document.createElement('div');
           wrapper4.className = 'grid-t4-wrapper t4-spacing-' + state.t4Spacing;
           var gapMm = state.t4Spacing === 'joined' ? 0 : 2;
@@ -2976,14 +3087,14 @@
             summaryLabel = (rowsOnlyK * 4) + ' Keping Kelas (3.5cm × 0.8cm)';
           }
 
-          dom.a4GridContainer.appendChild(wrapper4);
-          dom.a4GridContainer.querySelectorAll('.nk-box').forEach(function (box) {
+          container.appendChild(wrapper4);
+          qsa('.nk-box', container).forEach(function (box) {
             autoFitSingleBox(box);
           });
 
           updateT4CapacityBadge(totalHeightMm, summaryLabel);
-          if (dom.fullReviewSpecText) {
-            dom.fullReviewSpecText.textContent = 'Kertas A4 (210mm × 297mm) • Sticker Nama & Kelas: ' + summaryLabel;
+          if (specTextEl) {
+            specTextEl.textContent = 'Kertas A4 (210mm × 297mm) • Sticker Nama & Kelas: ' + summaryLabel;
           }
         }
 
@@ -2994,11 +3105,14 @@
        * Kemas kini skala pratonton A4 supaya responsif & tidak terpotong pada tablet
        */
       function updatePreviewScale() {
-        if (!dom.previewScrollViewport || !dom.a4Sheet || !dom.a4ScaleWrapper) return;
-        var scale = 1;
+        var viewport = qs('#previewScrollViewport');
+        var sheet = qs('#a4-sheet');
+        var wrapper = qs('#a4-scale-wrapper');
+        if (!viewport || !sheet || !wrapper) return;
 
+        var scale = 1;
         if (state.zoomMode === 'fit') {
-          var viewportWidth = dom.previewScrollViewport.clientWidth - 28;
+          var viewportWidth = viewport.clientWidth - 28;
           if (viewportWidth > 0) {
             scale = Math.min(1, viewportWidth / A4_BASE_WIDTH_PX);
             scale = Math.max(0.28, scale);
@@ -3007,37 +3121,66 @@
           scale = parseFloat(state.zoomMode) || 1;
         }
 
-        dom.a4Sheet.style.transform = 'scale(' + scale + ')';
-        dom.a4ScaleWrapper.style.width = Math.round(A4_BASE_WIDTH_PX * scale) + 'px';
-        dom.a4ScaleWrapper.style.height = Math.round(A4_BASE_HEIGHT_PX * scale) + 'px';
+        sheet.style.transform = 'scale(' + scale + ')';
+        wrapper.style.width = Math.round(A4_BASE_WIDTH_PX * scale) + 'px';
+        wrapper.style.height = Math.round(A4_BASE_HEIGHT_PX * scale) + 'px';
       }
 
       /**
-       * Tukar antara 4 Templat Utama
+       * Tukar antara 4 Templat Utama ('1' | '2' | '3' | '4')
        */
-      function switchTemplate(tpl) {
-        state.template = tpl;
+      function selectTemplate(tplNum, notify) {
+        var id = String(tplNum || '1');
+        state.template = id;
 
-        if (dom.btnSelectT1) dom.btnSelectT1.classList.toggle('active', tpl === 'T1');
-        if (dom.btnSelectT2) dom.btnSelectT2.classList.toggle('active', tpl === 'T2');
-        if (dom.btnSelectT3) dom.btnSelectT3.classList.toggle('active', tpl === 'T3');
-        if (dom.btnSelectT4) dom.btnSelectT4.classList.toggle('active', tpl === 'T4');
+        // 1. Kemas kini kelas .active pada semua 4 butang .tpl-btn
+        qsa('.tpl-btn').forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-tpl') === id;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        });
 
-        var isT1OrT2 = tpl === 'T1' || tpl === 'T2';
-        if (dom.sharedT1T2Fields) dom.sharedT1T2Fields.classList.toggle('hidden', !isT1OrT2);
-        if (dom.fieldsTemplate1) dom.fieldsTemplate1.classList.toggle('hidden', tpl !== 'T1');
-        if (dom.fieldsTemplate2) dom.fieldsTemplate2.classList.toggle('hidden', tpl !== 'T2');
-        if (dom.fieldsTemplate3) dom.fieldsTemplate3.classList.toggle('hidden', tpl !== 'T3');
-        if (dom.fieldsTemplate4) dom.fieldsTemplate4.classList.toggle('hidden', tpl !== 'T4');
+        // 2. Paparkan panel input templat berkaitan (#panel-tpl-1 hingga #panel-tpl-4)
+        for (var i = 1; i <= 4; i++) {
+          var panel = qs('#panel-tpl-' + i);
+          if (panel) {
+            panel.classList.toggle('hidden', String(i) !== id);
+          }
+        }
 
-        if (dom.borderStyleControlGroup) dom.borderStyleControlGroup.classList.toggle('hidden', !isT1OrT2);
-        if (dom.spbtRulerGroup) dom.spbtRulerGroup.classList.toggle('hidden', tpl !== 'T3');
+        var isT1OrT2 = id === '1' || id === '2';
+        var sharedFields = qs('#sharedT1T2Fields');
+        var borderCtrl = qs('#borderStyleControlGroup');
+        var spacingCtrl = qs('#rowSpacingControlGroup');
+        var spbtRuler = qs('#spbtRulerGroup');
 
-        if (tpl === 'T4') {
+        if (sharedFields) sharedFields.classList.toggle('hidden', !isT1OrT2);
+        if (borderCtrl) borderCtrl.classList.toggle('hidden', !isT1OrT2);
+        if (spacingCtrl) spacingCtrl.classList.toggle('hidden', !isT1OrT2);
+        if (spbtRuler) spbtRuler.classList.toggle('hidden', id !== '3');
+
+        if (id === '4') {
           syncT4ControlVisibility();
         }
 
-        renderA4Sheet();
+        // 3. Kemas kini tajuk penunjuk templat aktif
+        var titles = {
+          '1': 'Templat 1 — Buku Aktiviti',
+          '2': 'Templat 2 — Buku Latihan',
+          '3': 'Templat 3 — Buku Teks SPBT',
+          '4': 'Templat 4 — Sticker Nama & Kelas'
+        };
+        var indicator = qs('#activeTemplateIndicator');
+        if (indicator) {
+          indicator.textContent = 'Aktif: ' + (titles[id] || titles['1']);
+        }
+
+        // 4. Lukis semula helaian A4
+        renderA4();
+
+        if (notify) {
+          showToast('Dipilih: ' + (titles[id] || 'Templat ' + id));
+        }
       }
 
       /**
@@ -3047,12 +3190,18 @@
         state.modeT2 = mode;
         var isSame = mode === 'same';
 
-        if (dom.btnModeSame) dom.btnModeSame.classList.toggle('active', isSame);
-        if (dom.btnModeMulti) dom.btnModeMulti.classList.toggle('active', !isSame);
-        if (dom.panelModeSame) dom.panelModeSame.classList.toggle('hidden', !isSame);
-        if (dom.panelModeMulti) dom.panelModeMulti.classList.toggle('hidden', isSame);
+        var btnSame = qs('#btnModeSame');
+        var btnMulti = qs('#btnModeMulti');
+        var pnlSame = qs('#panelModeSame');
+        var pnlMulti = qs('#panelModeMulti');
 
-        renderA4Sheet();
+        if (btnSame) btnSame.classList.toggle('active', isSame);
+        if (btnMulti) btnMulti.classList.toggle('active', !isSame);
+        if (pnlSame) pnlSame.classList.toggle('hidden', !isSame);
+        if (pnlMulti) pnlMulti.classList.toggle('hidden', isSame);
+
+        renderA4();
+        showToast(isSame ? 'Mod A: Sama Semua (5 Keping) diaktifkan.' : 'Mod B: Pelbagai Subjek & Guru (5 Berbeza) diaktifkan.');
       }
 
       /**
@@ -3065,12 +3214,12 @@
         for (var i = 0; i < 5; i++) {
           state.multiSlots[i].nama = sourceNama;
           state.multiSlots[i].tahun = sourceTahun;
-          var elNama = document.getElementById('slotNama' + i);
-          var elTahun = document.getElementById('slotTahun' + i);
+          var elNama = qs('#slotNama' + i);
+          var elTahun = qs('#slotTahun' + i);
           if (elNama) elNama.value = sourceNama;
           if (elTahun) elTahun.value = sourceTahun;
         }
-        renderA4Sheet();
+        renderA4();
         showToast('Nama & Tahun Baris 1 disalin ke semua baris.');
       }
 
@@ -3081,11 +3230,14 @@
         state.nama = '';
         state.tahun = '';
         state.sekolah = '';
-        if (dom.inputNama) dom.inputNama.value = '';
-        if (dom.inputTahun) dom.inputTahun.value = '';
-        if (dom.inputSekolah) dom.inputSekolah.value = '';
+        var elN = qs('#inputNama');
+        var elT = qs('#inputTahun');
+        var elS = qs('#inputSekolah');
+        if (elN) elN.value = '';
+        if (elT) elT.value = '';
+        if (elS) elS.value = '';
         if (!silent) {
-          renderA4Sheet();
+          renderA4();
           showToast('Input Templat 1 (Buku Aktiviti) telah dikosongkan.');
         }
       }
@@ -3095,23 +3247,27 @@
         state.tahun = '';
         state.subjekSingle = '';
         state.guruSingle = '';
-        if (dom.inputNama) dom.inputNama.value = '';
-        if (dom.inputTahun) dom.inputTahun.value = '';
-        if (dom.inputSubjekSingle) dom.inputSubjekSingle.value = '';
-        if (dom.inputGuruSingle) dom.inputGuruSingle.value = '';
+        var elN = qs('#inputNama');
+        var elT = qs('#inputTahun');
+        var elSub = qs('#inputSubjekSingle');
+        var elGur = qs('#inputGuruSingle');
+        if (elN) elN.value = '';
+        if (elT) elT.value = '';
+        if (elSub) elSub.value = '';
+        if (elGur) elGur.value = '';
         for (var i = 0; i < 5; i++) {
           state.multiSlots[i] = { nama: '', tahun: '', subjek: '', guru: '' };
-          var elN = document.getElementById('slotNama' + i);
-          var elT = document.getElementById('slotTahun' + i);
-          var elS = document.getElementById('slotSubjek' + i);
-          var elG = document.getElementById('slotGuru' + i);
-          if (elN) elN.value = '';
-          if (elT) elT.value = '';
-          if (elS) elS.value = '';
-          if (elG) elG.value = '';
+          var sN = qs('#slotNama' + i);
+          var sT = qs('#slotTahun' + i);
+          var sS = qs('#slotSubjek' + i);
+          var sG = qs('#slotGuru' + i);
+          if (sN) sN.value = '';
+          if (sT) sT.value = '';
+          if (sS) sS.value = '';
+          if (sG) sG.value = '';
         }
         if (!silent) {
-          renderA4Sheet();
+          renderA4();
           showToast('Input Templat 2 (Buku Latihan) telah dikosongkan.');
         }
       }
@@ -3121,12 +3277,16 @@
         state.spbtDarjah = '';
         state.spbtNama = '';
         state.spbtTarikh = '';
-        if (dom.inputSpbtTahun) dom.inputSpbtTahun.value = '';
-        if (dom.inputSpbtDarjah) dom.inputSpbtDarjah.value = '';
-        if (dom.inputSpbtNama) dom.inputSpbtNama.value = '';
-        if (dom.inputSpbtTarikh) dom.inputSpbtTarikh.value = '';
+        var el1 = qs('#inputSpbtTahun');
+        var el2 = qs('#inputSpbtDarjah');
+        var el3 = qs('#inputSpbtNama');
+        var el4 = qs('#inputSpbtTarikh');
+        if (el1) el1.value = '';
+        if (el2) el2.value = '';
+        if (el3) el3.value = '';
+        if (el4) el4.value = '';
         if (!silent) {
-          renderA4Sheet();
+          renderA4();
           showToast('Input Templat 3 (Buku Teks SPBT) telah dikosongkan.');
         }
       }
@@ -3134,10 +3294,12 @@
       function clearTemplate4(silent) {
         state.t4Nama = '';
         state.t4Kelas = '';
-        if (dom.inputT4Nama) dom.inputT4Nama.value = '';
-        if (dom.inputT4Kelas) dom.inputT4Kelas.value = '';
+        var elN = qs('#inputT4Nama');
+        var elK = qs('#inputT4Kelas');
+        if (elN) elN.value = '';
+        if (elK) elK.value = '';
         if (!silent) {
-          renderA4Sheet();
+          renderA4();
           showToast('Input Templat 4 (Sticker Nama & Kelas) telah dikosongkan.');
         }
       }
@@ -3147,7 +3309,7 @@
         clearTemplate2(true);
         clearTemplate3(true);
         clearTemplate4(true);
-        renderA4Sheet();
+        renderA4();
         showToast('Semua input bagi keempat-empat templat telah dikosongkan.');
       }
 
@@ -3160,6 +3322,7 @@
         window.requestAnimationFrame(function () {
           updatePreviewScale();
         });
+        showToast('Mod Semakan Pratonton Penuh A4 dibuka.');
       }
 
       function closeFullReview() {
@@ -3168,288 +3331,304 @@
         window.requestAnimationFrame(function () {
           updatePreviewScale();
         });
+        showToast('Mod Semakan Pratonton Penuh ditutup.');
       }
 
       /**
        * Cetakan A4 pada Skala Tepat 100%
        */
       function triggerPrint() {
-        if (dom.a4Sheet) {
-          dom.a4Sheet.style.transform = 'none';
+        var sheet = qs('#a4-sheet');
+        if (sheet) {
+          sheet.style.transform = 'none';
         }
-        window.print();
+        showToast('Membuka tetingkap cetakan A4 (Pilih Skala 100% / Actual Size)...');
         window.setTimeout(function () {
-          updatePreviewScale();
-        }, 300);
+          try {
+            window.print();
+          } catch (err) {
+            showToast('Jika dialog cetak disekat pelayar, muat turun fail HTML dan buka terus dalam Chrome.');
+          }
+          window.setTimeout(function () {
+            updatePreviewScale();
+          }, 350);
+        }, 80);
       }
 
       /**
-       * Pemasangan Semua Event Listener (Null-Safe & Tanpa Re-render Input)
+       * Pemasangan Semua Event Listener (Ikatan Terus + Sandaran Delegation)
        */
       function bindEvents() {
-        // Muat Turun Fail HTML
-        on(dom.btnDownloadHtml, 'click', downloadOfflineHtml);
+        // 1. Ikatan Terus pada setiap .tpl-btn (Templat 1, 2, 3, 4)
+        qsa('.tpl-btn').forEach(function (btn) {
+          on(btn, 'click', function (e) {
+            e.preventDefault();
+            var tplVal = btn.getAttribute('data-tpl');
+            if (tplVal) {
+              selectTemplate(tplVal, true);
+            }
+          });
+        });
 
-        // Tukar 4 Templat
-        on(dom.btnSelectT1, 'click', function () { switchTemplate('T1'); });
-        on(dom.btnSelectT2, 'click', function () { switchTemplate('T2'); });
-        on(dom.btnSelectT3, 'click', function () { switchTemplate('T3'); });
-        on(dom.btnSelectT4, 'click', function () { switchTemplate('T4'); });
+        // 2. Sandaran Event Delegation pada document untuk .tpl-btn & semua button[data-action]
+        document.addEventListener('click', function (e) {
+          var tplBtn = e.target.closest('.tpl-btn');
+          if (tplBtn) {
+            var tplId = tplBtn.getAttribute('data-tpl');
+            if (tplId && state.template !== tplId) {
+              selectTemplate(tplId, true);
+            }
+            return;
+          }
 
-        // Butang Kosongkan Input
-        on(dom.btnResetAll, 'click', clearAllTemplatesInputs);
-        on(dom.btnClearT1, 'click', function () { clearTemplate1(false); });
-        on(dom.btnClearT2, 'click', function () { clearTemplate2(false); });
-        on(dom.btnClearT3, 'click', function () { clearTemplate3(false); });
-        on(dom.btnClearT4, 'click', function () { clearTemplate4(false); });
+          var btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+
+          var action = btn.getAttribute('data-action');
+
+          if (action === 'download-html') {
+            downloadOfflineHtml();
+          } else if (action === 'open-review') {
+            openFullReview();
+          } else if (action === 'close-review') {
+            closeFullReview();
+          } else if (action === 'print') {
+            triggerPrint();
+          } else if (action === 'clear-all') {
+            clearAllTemplatesInputs();
+          } else if (action === 'clear-t1') {
+            clearTemplate1(false);
+          } else if (action === 'clear-t2') {
+            clearTemplate2(false);
+          } else if (action === 'clear-t3') {
+            clearTemplate3(false);
+          } else if (action === 'clear-t4') {
+            clearTemplate4(false);
+          } else if (action === 'switch-t2mode') {
+            switchT2Mode(btn.getAttribute('data-t2mode') || 'same');
+          } else if (action === 'copy-slot1') {
+            copySlot1IdentityToAll();
+          } else if (action === 'switch-t4mode') {
+            state.t4Mode = btn.getAttribute('data-t4mode') || 'mix-top-bottom';
+            var selSingle = qs('#selectT4RowsSingle');
+            if (state.t4Mode === 'only-kelas' && state.t4RowsSingle === 20) {
+              state.t4RowsSingle = 15;
+              if (selSingle) selSingle.value = '15';
+            } else if ((state.t4Mode === 'mix-side-by-side' || state.t4Mode === 'only-nama') && state.t4RowsSingle === 15) {
+              state.t4RowsSingle = 20;
+              if (selSingle) selSingle.value = '20';
+            }
+            syncT4ControlVisibility();
+            renderA4();
+            showToast('Mod susunan Sticker Nama & Kelas dikemas kini.');
+          } else if (action === 'reset-styles') {
+            resetDefaultStyles();
+          } else if (action === 'set-border-style') {
+            state.borderStyle = btn.getAttribute('data-border-style') || 'double';
+            qsa('.border-style-btn').forEach(function (b) {
+              b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            renderA4();
+            showToast('Gaya bingkai kotak dikemas kini.');
+          } else if (action === 'set-white-bg') {
+            setBackgroundWhite(false);
+          } else if (action === 'set-bg-color') {
+            state.bgColor = btn.getAttribute('data-bg-color') || '#ffffff';
+            var pickerBg = qs('#pickerBgColor');
+            if (pickerBg) pickerBg.value = state.bgColor;
+            qsa('.bg-swatch').forEach(function (b) {
+              b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            renderA4();
+            showToast('Warna latar petak dikemas kini.');
+          } else if (action === 'set-text-color') {
+            state.textColor = btn.getAttribute('data-text-color') || '#000000';
+            var pickerTxt = qs('#pickerTextColor');
+            if (pickerTxt) pickerTxt.value = state.textColor;
+            qsa('.text-swatch').forEach(function (b) {
+              b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            renderA4();
+            showToast('Warna teks dikemas kini.');
+          } else if (action === 'set-border-color') {
+            state.borderColor = btn.getAttribute('data-border-color') || '#000000';
+            var pickerBrd = qs('#pickerBorderColor');
+            if (pickerBrd) pickerBrd.value = state.borderColor;
+            qsa('.border-swatch').forEach(function (b) {
+              b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            renderA4();
+            showToast('Warna garis / bingkai dikemas kini.');
+          } else if (action === 'set-zoom') {
+            state.zoomMode = btn.getAttribute('data-zoom') || 'fit';
+            qsa('.zoom-btn').forEach(function (b) {
+              b.classList.remove('active');
+            });
+            btn.classList.add('active');
+            updatePreviewScale();
+            showToast('Zum pratonton: ' + (state.zoomMode === 'fit' ? 'Muat Skrin' : Math.round(parseFloat(state.zoomMode) * 100) + '%'));
+          }
+        });
 
         // Input Templat 1 & 2
-        on(dom.inputNama, 'input', function (e) {
+        on(qs('#inputNama'), 'input', function (e) {
           state.nama = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.inputTahun, 'input', function (e) {
+        on(qs('#inputTahun'), 'input', function (e) {
           state.tahun = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.inputSekolah, 'input', function (e) {
+        on(qs('#inputSekolah'), 'input', function (e) {
           state.sekolah = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
 
-        // Mod Templat 2
-        on(dom.btnModeSame, 'click', function () { switchT2Mode('same'); });
-        on(dom.btnModeMulti, 'click', function () { switchT2Mode('multi'); });
-        on(dom.btnCopySlot1ToAll, 'click', copySlot1IdentityToAll);
-
-        on(dom.inputSubjekSingle, 'input', function (e) {
+        on(qs('#inputSubjekSingle'), 'input', function (e) {
           state.subjekSingle = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.inputGuruSingle, 'input', function (e) {
+        on(qs('#inputGuruSingle'), 'input', function (e) {
           state.guruSingle = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
 
-        // Pasang event listener statik untuk 5 baris input Mod B Templat 2
+        // 5 Baris Input Mod B Templat 2
         for (var idx = 0; idx < 5; idx++) {
           (function (slotIndex) {
-            var elNama = document.getElementById('slotNama' + slotIndex);
-            var elTahun = document.getElementById('slotTahun' + slotIndex);
-            var elSubjek = document.getElementById('slotSubjek' + slotIndex);
-            var elGuru = document.getElementById('slotGuru' + slotIndex);
-
-            on(elNama, 'input', function (e) {
+            on(qs('#slotNama' + slotIndex), 'input', function (e) {
               state.multiSlots[slotIndex].nama = e.target.value;
-              renderA4Sheet();
+              renderA4();
             });
-            on(elTahun, 'input', function (e) {
+            on(qs('#slotTahun' + slotIndex), 'input', function (e) {
               state.multiSlots[slotIndex].tahun = e.target.value;
-              renderA4Sheet();
+              renderA4();
             });
-            on(elSubjek, 'input', function (e) {
+            on(qs('#slotSubjek' + slotIndex), 'input', function (e) {
               state.multiSlots[slotIndex].subjek = e.target.value;
-              renderA4Sheet();
+              renderA4();
             });
-            on(elGuru, 'input', function (e) {
+            on(qs('#slotGuru' + slotIndex), 'input', function (e) {
               state.multiSlots[slotIndex].guru = e.target.value;
-              renderA4Sheet();
+              renderA4();
             });
           })(idx);
         }
 
         // Input & Kawalan Templat 3: Buku Teks SPBT
-        on(dom.inputSpbtTahun, 'input', function (e) {
+        on(qs('#inputSpbtTahun'), 'input', function (e) {
           state.spbtTahun = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.inputSpbtDarjah, 'input', function (e) {
+        on(qs('#inputSpbtDarjah'), 'input', function (e) {
           state.spbtDarjah = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.inputSpbtNama, 'input', function (e) {
+        on(qs('#inputSpbtNama'), 'input', function (e) {
           state.spbtNama = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.inputSpbtTarikh, 'input', function (e) {
+        on(qs('#inputSpbtTarikh'), 'input', function (e) {
           state.spbtTarikh = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectSpbtCount, 'change', function (e) {
+        on(qs('#selectSpbtCount'), 'change', function (e) {
           state.spbtCount = parseInt(e.target.value, 10) || 16;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectSpbtLayout, 'change', function (e) {
+        on(qs('#selectSpbtLayout'), 'change', function (e) {
           state.spbtLayout = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectSpbtLineStyle, 'change', function (e) {
+        on(qs('#selectSpbtLineStyle'), 'change', function (e) {
           state.spbtLineStyle = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectSpbtNameAlign, 'change', function (e) {
+        on(qs('#selectSpbtNameAlign'), 'change', function (e) {
           state.spbtNameAlign = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
 
-        // 4 Butang Mod Susunan Templat 4
-        document.querySelectorAll('.t4-mode-btn').forEach(function (btn) {
-          on(btn, 'click', function () {
-            state.t4Mode = btn.dataset.t4Mode || 'mix-top-bottom';
-            if (state.t4Mode === 'only-kelas' && state.t4RowsSingle === 20) {
-              state.t4RowsSingle = 15;
-              if (dom.selectT4RowsSingle) dom.selectT4RowsSingle.value = '15';
-            } else if ((state.t4Mode === 'mix-side-by-side' || state.t4Mode === 'only-nama') && state.t4RowsSingle === 15) {
-              state.t4RowsSingle = 20;
-              if (dom.selectT4RowsSingle) dom.selectT4RowsSingle.value = '20';
-            }
-            syncT4ControlVisibility();
-            renderA4Sheet();
-          });
-        });
-
-        on(dom.inputT4Nama, 'input', function (e) {
+        // Input & Kawalan Templat 4: Sticker Nama & Kelas
+        on(qs('#inputT4Nama'), 'input', function (e) {
           state.t4Nama = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.inputT4Kelas, 'input', function (e) {
+        on(qs('#inputT4Kelas'), 'input', function (e) {
           state.t4Kelas = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectT4RowsNama, 'change', function (e) {
+        on(qs('#selectT4RowsNama'), 'change', function (e) {
           state.t4RowsNama = parseInt(e.target.value, 10) || 10;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectT4RowsKelas, 'change', function (e) {
+        on(qs('#selectT4RowsKelas'), 'change', function (e) {
           state.t4RowsKelas = parseInt(e.target.value, 10) || 10;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectT4RowsSingle, 'change', function (e) {
+        on(qs('#selectT4RowsSingle'), 'change', function (e) {
           state.t4RowsSingle = parseInt(e.target.value, 10) || 20;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectT4Spacing, 'change', function (e) {
+        on(qs('#selectT4Spacing'), 'change', function (e) {
           state.t4Spacing = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectT4LineStyle, 'change', function (e) {
+        on(qs('#selectT4LineStyle'), 'change', function (e) {
           state.t4LineStyle = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectT4Align, 'change', function (e) {
+        on(qs('#selectT4Align'), 'change', function (e) {
           state.t4Align = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
 
-        // Gaya Tulisan, Saiz & ALL CAPS
-        on(dom.selectFontFamily, 'change', function (e) {
+        // Gaya Tulisan, Saiz, Jarak Baris & ALL CAPS
+        on(qs('#selectFontFamily'), 'change', function (e) {
           state.fontFamily = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.selectFontSize, 'change', function (e) {
+        on(qs('#selectFontSize'), 'change', function (e) {
           state.fontSizeMode = e.target.value;
-          renderA4Sheet();
+          renderA4();
         });
-        on(dom.toggleAllCaps, 'change', function (e) {
+        on(qs('#selectRowSpacing'), 'change', function (e) {
+          state.rowSpacing = e.target.value;
+          renderA4();
+        });
+        on(qs('#toggleAllCaps'), 'change', function (e) {
           state.allCaps = Boolean(e.target.checked);
-          renderA4Sheet();
+          renderA4();
         });
 
-        // Gaya Bingkai Templat 1 & 2
-        document.querySelectorAll('.border-style-btn').forEach(function (btn) {
-          on(btn, 'click', function () {
-            state.borderStyle = btn.dataset.borderStyle || 'double';
-            document.querySelectorAll('.border-style-btn').forEach(function (b) {
-              b.classList.remove('active');
-            });
-            btn.classList.add('active');
-            renderA4Sheet();
-          });
-        });
-
-        // Kawalan Warna Latar, Teks & Bingkai
-        on(dom.btnSetWhiteBg, 'click', setBackgroundWhite);
-
-        document.querySelectorAll('.bg-swatch').forEach(function (btn) {
-          on(btn, 'click', function () {
-            state.bgColor = btn.dataset.bgColor || '#ffffff';
-            if (dom.pickerBgColor) dom.pickerBgColor.value = state.bgColor;
-            document.querySelectorAll('.bg-swatch').forEach(function (b) {
-              b.classList.remove('active');
-            });
-            btn.classList.add('active');
-            renderA4Sheet();
-          });
-        });
-
-        on(dom.pickerBgColor, 'input', function (e) {
+        // Pemilih Warna Bebas (<input type="color">)
+        on(qs('#pickerBgColor'), 'input', function (e) {
           state.bgColor = e.target.value;
-          document.querySelectorAll('.bg-swatch').forEach(function (b) {
+          qsa('.bg-swatch').forEach(function (b) {
             b.classList.remove('active');
           });
-          renderA4Sheet();
+          renderA4();
         });
 
-        document.querySelectorAll('.text-swatch').forEach(function (btn) {
-          on(btn, 'click', function () {
-            state.textColor = btn.dataset.textColor || '#000000';
-            if (dom.pickerTextColor) dom.pickerTextColor.value = state.textColor;
-            document.querySelectorAll('.text-swatch').forEach(function (b) {
-              b.classList.remove('active');
-            });
-            btn.classList.add('active');
-            renderA4Sheet();
-          });
-        });
-
-        on(dom.pickerTextColor, 'input', function (e) {
+        on(qs('#pickerTextColor'), 'input', function (e) {
           state.textColor = e.target.value;
-          document.querySelectorAll('.text-swatch').forEach(function (b) {
+          qsa('.text-swatch').forEach(function (b) {
             b.classList.remove('active');
           });
-          renderA4Sheet();
+          renderA4();
         });
 
-        document.querySelectorAll('.border-swatch').forEach(function (btn) {
-          on(btn, 'click', function () {
-            state.borderColor = btn.dataset.borderColor || '#000000';
-            if (dom.pickerBorderColor) dom.pickerBorderColor.value = state.borderColor;
-            document.querySelectorAll('.border-swatch').forEach(function (b) {
-              b.classList.remove('active');
-            });
-            btn.classList.add('active');
-            renderA4Sheet();
-          });
-        });
-
-        on(dom.pickerBorderColor, 'input', function (e) {
+        on(qs('#pickerBorderColor'), 'input', function (e) {
           state.borderColor = e.target.value;
-          document.querySelectorAll('.border-swatch').forEach(function (b) {
+          qsa('.border-swatch').forEach(function (b) {
             b.classList.remove('active');
           });
-          renderA4Sheet();
+          renderA4();
         });
-
-        // Kawalan Zum Pratonton
-        document.querySelectorAll('.zoom-btn').forEach(function (btn) {
-          on(btn, 'click', function () {
-            state.zoomMode = btn.dataset.zoom || 'fit';
-            document.querySelectorAll('.zoom-btn').forEach(function (b) {
-              b.classList.remove('active');
-            });
-            btn.classList.add('active');
-            updatePreviewScale();
-          });
-        });
-
-        // Semakan Pratonton Penuh (Review) & Cetakan
-        on(dom.btnOpenFullReview, 'click', openFullReview);
-        on(dom.btnHeaderReview, 'click', openFullReview);
-        on(dom.btnCloseFullReview, 'click', closeFullReview);
-
-        on(dom.btnHeaderPrint, 'click', triggerPrint);
-        on(dom.btnToolbarPrint, 'click', triggerPrint);
-        on(dom.btnBannerPrint, 'click', triggerPrint);
 
         // Kekunci Escape untuk tutup mod semakan penuh
         document.addEventListener('keydown', function (e) {
@@ -3461,17 +3640,19 @@
         // Pelarasan automatik apabila saiz skrin atau orientasi tablet berubah
         window.addEventListener('resize', updatePreviewScale);
 
-        if (typeof ResizeObserver !== 'undefined' && dom.previewScrollViewport) {
+        var viewportEl = qs('#previewScrollViewport');
+        if (typeof ResizeObserver !== 'undefined' && viewportEl) {
           var resizeObserver = new ResizeObserver(function () {
             if (state.zoomMode === 'fit') {
               updatePreviewScale();
             }
           });
-          resizeObserver.observe(dom.previewScrollViewport);
+          resizeObserver.observe(viewportEl);
         }
 
         window.addEventListener('beforeprint', function () {
-          if (dom.a4Sheet) dom.a4Sheet.style.transform = 'none';
+          var sheet = qs('#a4-sheet');
+          if (sheet) sheet.style.transform = 'none';
         });
 
         window.addEventListener('afterprint', function () {
@@ -3479,12 +3660,22 @@
         });
       }
 
-      // Inisialisasi Lengkap Aplikasi
-      populateSpbtCountOptions();
-      populateT4RowOptions();
-      bindEvents();
-      switchTemplate('T1');
-    });
+      /**
+       * Inisialisasi Lengkap Aplikasi selepas DOM sedia
+       */
+      function initApp() {
+        populateSpbtCountOptions();
+        populateT4RowOptions();
+        bindEvents();
+        selectTemplate('1', false);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
   </script>
 </body>
 </html>
